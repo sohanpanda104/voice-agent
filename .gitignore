@@ -1,0 +1,36 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.astrix.example
+
+# Astrix's memory of you (personal data; never commit)
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+venv-voice/
+.venv/
+
+# Downloaded models (Kokoro voices, etc.)
+models/
+
+# Logs and scratch
+*.log
+*.tmp
+tmp/
+
+# Private decks
+presentation/
+
+# Editor and OS
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+logs/

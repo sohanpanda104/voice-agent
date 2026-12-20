@@ -1,0 +1,31 @@
+# Astrix: personal voice assistant (install into venv-voice, Python 3.11).
+#   python -m venv venv-voice
+#   venv-voice\Scripts\python.exe -m pip install -r requirements.txt
+pipecat-ai[webrtc,silero,whisper,kokoro,ollama]==1.18.0
+faster-whisper==1.2.1
+kokoro-onnx==0.6.1
+ddgs==9.16.1
+lxml==6.2.1
+openai==3.66.0
+fastapi==0.166.0
+uvicorn==0.56.0
+httpx==0.29.0
+python-dotenv==1.2.4
+pypdf==7.3.1          # reading your PDF documents
+pystray==0.19.5       # tray icon
+pillow                # tray icon image
+cryptography          # self-signed certificate for phone access
+loguru==0.7.3
+tzdata
+# GPU: Whisper (CTranslate2) and Kokoro (onnxruntime-gpu) both use CUDA 12 libraries.
+# onnxruntime-gpu 1.26 is the newest build for CUDA 12 (1.27+ needs CUDA 13).
+# Install order matters: `pip uninstall -y onnxruntime` first, then this file, so the
+# CPU build does not overwrite the GPU one (pip check will warn; that is expected).
+onnxruntime-gpu==1.26.0
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.29.0.40
+nvidia-cuda-runtime-cu12==12.9.79
+nvidia-cufft-cu12==11.4.1.4
+nvidia-curand-cu12==10.3.10.19
+# Tested version; newer tokenizers releases are untested with this stack.
+tokenizers==0.22.2
